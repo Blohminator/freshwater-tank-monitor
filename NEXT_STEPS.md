@@ -46,8 +46,8 @@ For cylindrical or irregular tanks, a lookup table or different formula would be
 
 ## Low Priority / Ideas
 
-### OTA firmware updates
-SensESP supports OTA (Over-The-Air) updates. Document and enable this so the device can be updated without physical access — useful when the sensor is mounted in a hard-to-reach location.
+### OTA firmware updates ✅ Done
+SensESP supports OTA (Over-The-Air) updates. As of v1.3.0 / SensESP 3.6.0, firmware can be uploaded directly from the browser at `http://freshwater-tank.local` → System → Update. No USB cable required after the initial flash.
 
 ### Historical data logging
 Log fill level readings to SPIFFS with timestamps. Useful for tracking consumption patterns over time. Could be exposed via a simple HTTP endpoint.

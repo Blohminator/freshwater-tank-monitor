@@ -95,7 +95,7 @@ freshwater-tank-monitor/
 | Display | SH1106 128x64 OLED (I2C, 3.3V) |
 | Alarm output | GPIO 23 (3.3V logic) |
 | Framework | Arduino via PlatformIO |
-| Main library | SensESP 3.2.0 |
+| Main library | SensESP 3.6.0 |
 
 ---
 
