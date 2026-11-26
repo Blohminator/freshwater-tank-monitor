@@ -6,7 +6,8 @@ ESP32-based tank level monitoring system with TFmini-S LiDAR sensor, OLED displa
 
 - **LiDAR Distance Measurement**: TFmini-S sensor for accurate non-contact level measurement
 - **OLED Display**: Real-time display of fill level (%) and height (cm) on 128x64 SH1106 display
-- **SignalK Integration**: Full integration with SignalK marine data system via SensESP 3.2.0
+- **SignalK Integration**: Full integration with SignalK marine data system via SensESP 3.6.0
+- **OTA Web Firmware Update**: Upload new firmware directly from the browser — no USB cable needed after the initial flash
 - **Web-Configurable Tank Dimensions**: Tank size, sensor offset, and alarm threshold are configurable via the web interface — no recompilation needed
 - **Overfill Alarm**: Configurable alarm output when water level exceeds threshold (default 95%)
 - **Smoothing Filter**: Exponential moving average (EMA, α=0.1) for stable readings
@@ -197,13 +198,16 @@ This project is open source. Feel free to modify and adapt for your needs.
 
 ## Credits
 
-- Built with [SensESP](https://github.com/SignalK/SensESP) 3.2.0
+- Built with [SensESP](https://github.com/SignalK/SensESP) 3.6.0
 - Uses [U8g2](https://github.com/olikraus/u8g2) library for display
 - Compatible with [SignalK](https://signalk.org/) marine data standard
 
 ## Version History
 
-- **v1.1** - Web-configurable parameters, EMA smoothing filter
+- **v1.3** - SensESP upgraded to 3.6.0, OTA web firmware update enabled
+  - SensESP updated from 3.5.0 to 3.6.0
+  - Firmware can now be uploaded via the browser at `http://freshwater-tank.local` → System → Update
+  - No USB cable required for firmware updates after initial flash
   - Tank dimensions and alarm threshold configurable via web interface
   - Exponential moving average filter (α=0.1) for stable readings
   - Display updated to show smoothed height

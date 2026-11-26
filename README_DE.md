@@ -6,7 +6,8 @@ ESP32-basiertes Tank-Überwachungssystem mit TFmini-S LiDAR-Sensor, OLED-Display
 
 - **LiDAR-Distanzmessung**: TFmini-S Sensor für präzise berührungslose Füllstandsmessung
 - **OLED-Display**: Echtzeit-Anzeige von Füllstand (%) und Höhe (cm) auf 128x64 SH1106 Display
-- **SignalK-Integration**: Vollständige Integration mit SignalK Marine-Datensystem über SensESP 3.2.0
+- **SignalK-Integration**: Vollständige Integration mit SignalK Marine-Datensystem über SensESP 3.6.0
+- **OTA Web-Firmware-Update**: Neue Firmware direkt über den Browser hochladen — nach dem ersten Flash kein USB-Kabel mehr nötig
 - **Web-konfigurierbare Tank-Abmessungen**: Tankgröße, Sensor-Offset und Alarmschwelle sind über das Web-Interface konfigurierbar — kein Neukompilieren nötig
 - **Überfüllungs-Alarm**: Konfigurierbarer Alarmausgang bei Überschreitung des Schwellwerts (Standard 95%)
 - **Glättungsfilter**: Exponentieller gleitender Mittelwert (EMA, α=0,1) für stabile Messwerte
@@ -95,7 +96,7 @@ Das System veröffentlicht drei Werte an SignalK:
 | `tanks.freshWater.0.capacity` | Tankkapazität | m³ |
 | `tanks.freshWater.0.currentVolume` | Aktuelles Volumen | m³ |
 
-`currentLevel` und `currentVolume` werden gesendet, wenn sich der Wert um mehr als 1% ändert, maximal alle 2 Sekunden.  
+`currentLevel` und `currentVolume` werden bei jeder gültigen Messung gesendet (~100 ms).  
 `capacity` wird einmalig nach dem Start (5 s Verzögerung) und danach alle 60 Sekunden gesendet.
 
 ## Display-Informationen
@@ -159,8 +160,8 @@ Dies reduziert Rauschen durch Wellengang oder Sensor-Jitter. Die angezeigte Höh
 
 - **Messbereich**: 0,3 m – 12 m (TFmini-S)
 - **Messgenauigkeit**: ±6 cm @ 6 m
-- **Aktualisierungsrate**: 2 Hz (500 ms)
-- **SignalK Sendeintervall**: max. alle 2 s, nur bei >1% Änderung
+- **Aktualisierungsrate**: 10 Hz (100 ms)
+- **SignalK Sendeintervall**: bei jeder gültigen Messung (~100 ms)
 - **Betriebsspannung**: 5V (über USB oder externe Stromversorgung)
 - **WiFi**: 802.11 b/g/n (2,4 GHz)
 - **Display**: 128×64 Pixel, monochrom
@@ -179,12 +180,16 @@ Dieses Projekt ist Open Source. Fühlen Sie sich frei, es für Ihre Bedürfnisse
 
 ## Danksagungen
 
-- Erstellt mit [SensESP](https://github.com/SignalK/SensESP) 3.2.0
+- Erstellt mit [SensESP](https://github.com/SignalK/SensESP) 3.6.0
 - Verwendet [U8g2](https://github.com/olikraus/u8g2) Bibliothek für Display
 - Kompatibel mit [SignalK](https://signalk.org/) Marine-Datenstandard
 
 ## Versions-Historie
 
+- **v1.3** - SensESP auf 3.6.0 aktualisiert, OTA Web-Firmware-Update aktiviert
+  - SensESP von 3.5.0 auf 3.6.0 aktualisiert
+  - Firmware kann nun über den Browser hochgeladen werden: `http://freshwater-tank.local` → System → Update
+  - Nach dem ersten Flash kein USB-Kabel mehr für Firmware-Updates erforderlich
 - **v1.1** - Web-konfigurierbare Parameter, EMA-Glättungsfilter
   - Tank-Abmessungen und Alarmschwelle über Web-Interface konfigurierbar
   - Exponentieller gleitender Mittelwert (α=0,1) für stabile Messwerte

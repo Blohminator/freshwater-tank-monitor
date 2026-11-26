@@ -6,6 +6,31 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.3.0] — 2026-08-09
+
+### Changed
+- SensESP updated from 3.5.0 to 3.6.0
+
+### Added
+- OTA web firmware update: firmware can now be uploaded via the browser at `http://freshwater-tank.local` → System → Update — no USB cable required after the initial flash
+
+---
+
+## [1.2.0] — 2026-06-22
+
+### Changed
+- Sensor poll rate increased from 2 Hz (500 ms) to 10 Hz (100 ms) — aligned with Blackwater tank implementation
+- SignalK `currentLevel` and `currentVolume` now sent on every valid measurement instead of throttled every 2s
+- Removed `last_send` / `last_ratio` throttle logic from `TFminiSensor::update()`
+- Code structure and comments aligned with Blackwater tank project
+- Added `display_ok` flag to guard display calls
+- Added `SKMetadata` to all SignalK outputs (unit and description)
+- Added `set_description()` and `set_sort_order()` to all web config items
+- Display re-initialised after `SensESP::get_app()` to restore known good state
+- Serial output format aligned with Blackwater project
+
+---
+
 ## [1.1.0] — 2026-05-05
 
 ### Added
